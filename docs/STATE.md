@@ -1,10 +1,10 @@
 # 📌 Состояние проекта (STATE.md)
 
 **Проект**: Цифровой деканат (Digital Deanery Concept — MGIMO × AI Challenge, трек Vibe-Coding)  
-- 🚀 **Оперативный статус платформы**: **Конкурсный пакет полностью сформирован (TICKET-08 [DONE]). Скомпилирован 36-страничный представительский отчет docs/PROCESS.pdf со скриншотами, архитектурой Supabase RLS, связкой Perplexity Pro + GLM 5.3 Zcode + Gemini 3.8 Flash (High) и комплаенс-аудитом. Прототип развернут в Yandex Cloud (Москва) с авто-SSL Let's Encrypt: `https://153.51.174.89.sslip.io`**.
-- 🎯 **Активный фокус**: **Отправка конкурсной заявки на платформе MGIMO × AI Challenge**.
+- 🚀 **Оперативный статус платформы**: **Проект переведён в статус портфолио-архива (TICKET-08 & TICKET-09 [DONE]). Конкурс *MGIMO × AI Challenge* завершён (итоги 06.12.2026). Финальные логи продакшена сохранены локально (`.audit/prod_final_audit.log`, gitignored), проект Supabase переведён на паузу (`PAUSED`), облачные ресурсы Yandex Cloud выведены из эксплуатации.**
+- 🎯 **Активный фокус**: **Консервация завершена; репозиторий упакован как инженерный портфолио-кейс.**
 - 🕒 **Инвариант часовых поясов**: Разработчик Захар в Иркутске (IRKT, UTC+8). Сервер деплоя и дедлайн конкурса в Москве (MSK, UTC+3). Дельта: $+5$ часов ($\text{IRKT} = \text{MSK} + 5$). Дедлайн сдачи: **22.11.2026 23:59 MSK** (= 23.11.2026 04:59 IRKT). Окно активности прототипа для жюри: до 28.11.2026 включительно.
-- **Дата обновления**: 2026-11-23 (04:24 IRKT / 23:24 22.11 МСК)
+- **Дата обновления**: 2026-12-06 (14:55 IRKT / 09:55 МСК)
 
 ---
 
@@ -19,8 +19,8 @@
 | **Academic Analytics Layer** (`lib/grades-data.ts`, `app/(student)/grades`) | 🟢 **100% Synchronized (GPA 4.8)** | Полная ликвидация сбоя SSR на `/grades` через вынос в `lib/grades-data.ts`. Синхронизирован единый средний балл GPA **4.8** на главной и в зачетке, семантические тултипы БРС, прикладные рекомендации деканата и строгая визуальная симметрия карточек дисциплин с ЗЕТ. |
 | **API & AI Assistant Layer** (`app/api/ai/chat/`, `app/(student)/ai`) | 🟢 **100% Guardrails & Markdown** | Двухуровневый академический guardrail (вежливый отказ на оффтоп), flexbox-верстка со стабильным инпутом над нижним баром (`100dvh`, `min-h-0`), живая нейросеть через SOCKS5 (`nvidia/nemotron-3.5-lightning:free`), рендеринг Markdown без звездочек `**`. |
 | **Realtime Push & Queue Layer** (`app/(student)/requests`, `app/(staff)/staff`) | 🟢 **100% Realtime Active** | Публикация `supabase_realtime` (`requests`, `request_events`, `notifications`), живой таймлайн заявок, анти-сдавливание готовой справки, тосты Sonner, моментальное автодобавление новых заявок в очередь деканата. |
-| **Production Cloud & Hosting** (`153.51.174.89`) | 🟢 **100% LIVE (HTTPS)** | **`https://153.51.174.89.sslip.io`**. ВМ Yandex Cloud (2 vCPU, 2 ГБ RAM, 1,5 ГБ swap), Caddy auto-SSL (Let's Encrypt), multi-stage Docker standalone (RSS ~220 МБ). Полная доступность из РФ без VPN. |
-| **Database & Security Layer** (`supabase/migrations/`) | ✅ Postgres 17 & RLS DDL | 10 таблиц, расширение `vector`, строгий RLS: студент изолирован на уровне `auth.uid()`, сотрудник деканата авторизован на модерацию очереди. Статус кластера: `ACTIVE_HEALTHY`. |
+| **Production Cloud & Hosting** (`153.51.174.89`) | ⚪ **Decommissioned (Archived)** | Сервер Yandex Cloud остановлен и выведен из эксплуатации по завершении конкурса (`TICKET-09`). Финальные логи сохранены локально (`.audit/`). |
+| **Database & Security Layer** (`supabase/migrations/`) | ⏸️ **Postgres 17 & RLS (Paused)** | 10 таблиц, расширение `vector`, строгий RLS: студент изолирован на уровне `auth.uid()`, сотрудник деканата авторизован на модерацию очереди. Статус кластера: `PAUSED` (консервация). |
 | **PDF & Certificate Layer** (`lib/pdf/`, `app/api/requests/[id]/certificate`) | 🟢 **100% PDF & IDOR Guard LIVE** | Генератор официальных справок об обучении A4 на `@react-pdf/renderer` v4.9.0 с локальными шрифтами Noto Sans (`public/fonts/`), синей гербовой печатью, штампом ЭЦП и вымышленными реквизитами. Защита от IDOR (401/403/200), модальное окно предпросмотра с печатью и скачиванием. 16/16 тестов в `tests/certificate.test.ts`. |
 | **Validation & Quality Gates** | 🛡️ Quality Gates PASSED | `pnpm typecheck` (0 ошибок), `pnpm lint` (0 предупреждений), `pnpm test` (31/31 тестов успешно), `pnpm build` (успешная standalone-сборка 17 страниц). |
 

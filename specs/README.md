@@ -19,8 +19,8 @@
 | **TICKET-07.7**| Изоляция студентов, SSoT зачетки и расписания, живой AI и автосброс демо | 🟢 **DONE** | 23.11.2026 | P1 (Высокий) | [TICKET-07.7](TICKET-07.7-student-isolation-live-ai.md) |
 | **TICKET-07.8**| Комплексная адаптивность UI, фикс /grades, SSoT главной и дизайн-система | 🟢 **DONE** | 23.11.2026 | P1 (Высокий) | [TICKET-07.8](TICKET-07.8-responsive-ui-grades-fix-design-system.md) |
 | **TICKET-07.9**| Редизайн карточек расписания/оценок, микро-анимации и SVG-фавикон | 🟢 **DONE** | 23.11.2026 | P1 (Высокий) | [TICKET-07.9](TICKET-07.9-card-redesign-animations-favicon.md) |
-| **TICKET-08** | Конкурсный пакет, отчет PROCESS.md и видео | 🟡 **ACTIVE** | 23.11.2026 | P0 (Критичный) | [TICKET-08](TICKET-08-submission-package.md) |
-| **TICKET-09** | Вывод инфраструктуры из эксплуатации и защита от списаний | ⚪ **OPEN (Scheduled)** | 29.11.2026 | P1 (Безопасность) | [TICKET-09](TICKET-09-post-contest-decommissioning.md) |
+| **TICKET-08** | Конкурсный пакет, отчет PROCESS.md и видео | 🟢 **DONE** | 23.11.2026 | P0 (Критичный) | [TICKET-08](archive/TICKET-08-submission-package.md) |
+| **TICKET-09** | Вывод инфраструктуры из эксплуатации и защита от списаний | 🟢 **DONE (Archived)** | 29.11.2026 | P1 (Безопасность) | [TICKET-09](archive/TICKET-09-post-contest-decommissioning.md) |
 
 > **Архитектурное решение по мобильным интеграциям (22.11.2026)**:
 > - **TICKET-04 (MAX Mini App)**: реализуется по схеме **Dual-Mode** (нативный `MAX Bridge SDK` для запуска в реальном приложении MAX + встроенный веб-симулятор `/max-preview` для гарантированной проверки жюри прямо из браузера).
