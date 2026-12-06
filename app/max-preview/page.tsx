@@ -67,40 +67,43 @@ export default function MaxPreviewPage() {
   return (
     <div className="w-full flex flex-col items-center py-4 sm:py-6 text-foreground">
       {/* Top Bar for Contest Evaluators */}
-      <header className="w-full max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-border mb-6">
-        <div className="flex items-center gap-3">
+      <header className="w-full max-w-5xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-border mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0">
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-card hover:bg-muted border border-border text-foreground text-xs font-semibold transition-all shadow-sm active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-card hover:bg-muted border border-border text-foreground text-xs font-semibold transition-all shadow-sm active:scale-95 whitespace-nowrap shrink-0 self-start sm:self-auto"
             title="Вернуться в основной интерфейс цифрового деканата"
           >
-            <ArrowLeft className="w-4 h-4 text-primary" />
+            <ArrowLeft className="w-4 h-4 text-primary shrink-0" />
             <span>Выйти в деканат</span>
           </Link>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-base sm:text-lg font-bold tracking-tight text-foreground flex items-center gap-2">
-                <span>Интерактивный симулятор MAX Mini App</span>
-                <Badge variant="outline" className="border-primary/40 text-primary bg-primary/10 text-[10px]">
-                  Оболочка супер-аппа
-                </Badge>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-base sm:text-lg font-bold tracking-tight text-foreground">
+                Интерактивный симулятор MAX Mini App
               </h1>
+              <Badge
+                variant="outline"
+                className="border-primary/40 text-primary bg-primary/10 text-[11px] whitespace-nowrap shrink-0"
+              >
+                Оболочка супер-аппа
+              </Badge>
             </div>
-            <p className="text-xs text-muted-foreground mt-0.5">
+            <p className="text-xs text-muted-foreground mt-1">
               Национальная платформа MAX (Госуслуги / супер-апп). Проверка мини-приложения в 1 клик.
             </p>
           </div>
         </div>
 
         {/* Action Controls for Evaluators */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <Button
             size="sm"
             variant="outline"
             onClick={handleCopyLink}
-            className="h-8 text-xs gap-1.5 border-border bg-card hover:bg-muted text-foreground"
+            className="h-8 text-xs gap-1.5 border-border bg-card hover:bg-muted text-foreground whitespace-nowrap shrink-0"
           >
-            {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" /> : <Copy className="w-3.5 h-3.5 shrink-0" />}
             <span>Ссылка для MAX</span>
           </Button>
 
@@ -108,20 +111,20 @@ export default function MaxPreviewPage() {
             size="sm"
             variant="outline"
             onClick={handleReloadFrame}
-            className="h-8 text-xs gap-1.5 border-border bg-card hover:bg-muted text-foreground"
+            className="h-8 text-xs gap-1.5 border-border bg-card hover:bg-muted text-foreground whitespace-nowrap shrink-0"
             title="Перезагрузить контейнер мини-приложения"
           >
-            <RotateCw className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Перезагрузить</span>
+            <RotateCw className="w-3.5 h-3.5 shrink-0" />
+            <span>Перезагрузить</span>
           </Button>
 
           <a
             href="/dashboard?platform=max"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium bg-primary hover:bg-primary/90 text-primary-foreground transition-colors"
+            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium bg-primary hover:bg-primary/90 text-primary-foreground transition-colors whitespace-nowrap shrink-0"
           >
-            <ExternalLink className="w-3.5 h-3.5" />
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
             <span>На весь экран</span>
           </a>
         </div>
@@ -282,25 +285,25 @@ export default function MaxPreviewPage() {
           </div>
 
           {/* Architectural Notes for Evaluators */}
-          <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400 space-y-2.5">
-            <div className="font-semibold text-slate-200 flex items-center gap-1.5">
+          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 text-xs text-slate-300 space-y-2.5">
+            <div className="font-semibold text-slate-100 flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-blue-400" />
               <span>Особенности интеграции с супер-аппом MAX:</span>
             </div>
-            <ul className="space-y-1.5 list-disc list-inside text-[11px] leading-relaxed text-slate-400">
+            <ul className="space-y-1.5 list-disc list-inside text-[11px] leading-relaxed text-slate-300">
               <li>
-                <strong className="text-slate-300">Нативный мост (MAX Bridge):</strong> клиентский модуль{" "}
-                <code className="text-blue-400 bg-slate-950 px-1 py-0.5 rounded">lib/max-bridge.ts</code>{" "}
-                слушает <code className="text-blue-400 bg-slate-950 px-1 py-0.5 rounded">window.MAXBridge</code>,
-                вызывает <code className="text-blue-400 bg-slate-950 px-1 py-0.5 rounded">ready()</code> и{" "}
-                <code className="text-blue-400 bg-slate-950 px-1 py-0.5 rounded">expand()</code>.
+                <strong className="text-white">Нативный мост (MAX Bridge):</strong> клиентский модуль{" "}
+                <code className="text-blue-300 bg-slate-950 px-1 py-0.5 rounded">lib/max-bridge.ts</code>{" "}
+                слушает <code className="text-blue-300 bg-slate-950 px-1 py-0.5 rounded">window.MAXBridge</code>,
+                вызывает <code className="text-blue-300 bg-slate-950 px-1 py-0.5 rounded">ready()</code> и{" "}
+                <code className="text-blue-300 bg-slate-950 px-1 py-0.5 rounded">expand()</code>.
               </li>
               <li>
-                <strong className="text-slate-300">Веб-симулятор для жюри:</strong> позволяет оценить нативный опыт
+                <strong className="text-white">Веб-симулятор для жюри:</strong> позволяет оценить нативный опыт
                 супер-аппа без необходимости скачивания сторонних приложений и ожидания внешней модерации каталога.
               </li>
               <li>
-                <strong className="text-slate-300">Системная кнопка «Назад»:</strong> перехватывает клик в шапке
+                <strong className="text-white">Системная кнопка «Назад»:</strong> перехватывает клик в шапке
                 MAX и корректно перемещает по истории экранов Next.js App Router.
               </li>
             </ul>
